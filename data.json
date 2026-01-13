@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "name": "Coconut Passion",
+        "description": "Creamy coconut fudge with passion fruit swirls",
+        "price": 250,
+        "category": "classics"
+    },
+    {
+        "id": 2,
+        "name": "Mango Chili",
+        "description": "Sweet mango with a hint of spicy chili",
+        "price": 280,
+        "category": "classics"
+    },
+    {
+        "id": 3,
+        "name": "Black Sesame",
+        "description": "Nutty black sesame in smooth fudge",
+        "price": 300,
+        "category": "classics"
+    },
+    {
+        "id": 4,
+        "name": "Pineapple Ginger",
+        "description": "Tropical pineapple with zesty ginger",
+        "price": 270,
+        "category": "classics"
+    },
+    {
+        "id": 5,
+        "name": "Vanilla Bean",
+        "description": "Classic vanilla with real bean specks",
+        "price": 240,
+        "category": "classics"
+    },
+    {
+        "id": 6,
+        "name": "Dark Chocolate Sea Salt",
+        "description": "Rich dark chocolate with sea salt crunch",
+        "price": 320,
+        "category": "classics"
+    },
+    {
+        "id": 7,
+        "name": "Custom Birthday Box",
+        "description": "Personalized fudge box for celebrations",
+        "price": 500,
+        "category": "custom"
+    },
+    {
+        "id": 8,
+        "name": "Wedding Favor Set",
+        "description": "Elegant mini fudges for your special day",
+        "price": 450,
+        "category": "custom"
+    },
+    {
+        "id": 9,
+        "name": "Tropical Fruit Basket",
+        "description": "Assortment of seasonal tropical fudges",
+        "price": 400,
+        "category": "seasonal"
+    },
+    {
+        "id": 10,
+        "name": "Spiced Winter Delight",
+        "description": "Warm spices in creamy fudge for winter",
+        "price": 350,
+        "category": "seasonal"
+    },
+    {
+        "id": 11,
+        "name": "Exotic Nut Mix",
+        "description": "Macadamia and cashew in fudge base",
+        "price": 380,
+        "category": "seasonal"
+    },
+    {
+        "id": 12,
+        "name": "Lavender Honey",
+        "description": "Subtle lavender with local honey",
+        "price": 290,
+        "category": "seasonal"
+    }
+]
