@@ -12,44 +12,34 @@ document.addEventListener('DOMContentLoaded', function() {
     // GSAP Animations
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero animations
-    gsap.from("#fudge-svg", {duration: 3, scale: 0.3, opacity: 0, ease: "elastic.out(1, 0.5)", delay: 0.5});
-    gsap.from("h1", {duration: 2, y: 100, opacity: 0, ease: "power3.out", delay: 1});
-    gsap.from("p", {duration: 1.5, y: 50, opacity: 0, ease: "power2.out", delay: 1.5});
-    gsap.from(".hero-buttons a", {duration: 1, y: 30, opacity: 0, stagger: 0.2, delay: 2, ease: "back.out(1.7)"});
-
-    // Parallax effect
-    gsap.to("#hero", {
-        backgroundPosition: "50% 100%",
-        ease: "none",
-        scrollTrigger: {
-            trigger: "#hero",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-        }
-    });
+    // Hero animations - updated for video background hero
+    gsap.from("#hero h1", {duration: 1.5, y: 100, opacity: 0, ease: "power3.out", delay: 0.5});
+    gsap.from("#hero p", {duration: 1.2, y: 50, opacity: 0, ease: "power2.out", delay: 1});
+    gsap.from("#hero a", {duration: 1, y: 30, opacity: 0, stagger: 0.2, delay: 1.5, ease: "back.out(1.7)"});
 
     // About section animations
-    gsap.from("#about .grid > div:first-child", {
-        x: -100,
-        opacity: 0,
-        duration: 1,
-        scrollTrigger: {
-            trigger: "#about",
-            start: "top 80%"
-        }
-    });
+    const aboutGrid = document.querySelector("#about .grid");
+    if (aboutGrid) {
+        gsap.from("#about .grid > div:first-child", {
+            x: -100,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 80%"
+            }
+        });
 
-    gsap.from("#about .grid > div:last-child", {
-        x: 100,
-        opacity: 0,
-        duration: 1,
-        scrollTrigger: {
-            trigger: "#about",
-            start: "top 80%"
-        }
-    });
+        gsap.from("#about .grid > div:last-child", {
+            x: 100,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 80%"
+            }
+        });
+    }
 
     // Menu section animations
     gsap.from("#menu h2", {
@@ -62,73 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Enhanced Floating Fudge Particles
-    const canvas = document.getElementById('particles-canvas');
-    const ctx = canvas.getContext('2d');
-    let fudgeParticles = [];
-
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-
-    function createFudgeParticle() {
-        const emojis = ['🍫', '🍪', '🧁', '🍰', '🍬', '🍭', '🌺', '🍓', '🌰', '🥜', '🍵', '🍯'];
-        return {
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            size: Math.random() * 20 + 15,
-            emoji: emojis[Math.floor(Math.random() * emojis.length)],
-            rotation: Math.random() * Math.PI * 2,
-            rotationSpeed: (Math.random() - 0.5) * 0.02,
-            opacity: Math.random() * 0.5 + 0.2
-        };
-    }
-
-    function updateFudgeParticles() {
-        fudgeParticles.forEach(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.rotation += p.rotationSpeed;
-
-            // Wrap around edges
-            if (p.x < -p.size) p.x = canvas.width + p.size;
-            if (p.x > canvas.width + p.size) p.x = -p.size;
-            if (p.y < -p.size) p.y = canvas.height + p.size;
-            if (p.y > canvas.height + p.size) p.y = -p.size;
-        });
-    }
-
-    function drawFudgeParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        fudgeParticles.forEach(p => {
-            ctx.save();
-            ctx.globalAlpha = p.opacity;
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rotation);
-            ctx.font = `${p.size}px serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(p.emoji, 0, 0);
-            ctx.restore();
-        });
-    }
-
-    function animateFudgeParticles() {
-        updateFudgeParticles();
-        drawFudgeParticles();
-        requestAnimationFrame(animateFudgeParticles);
-    }
-
-    resizeCanvas();
-    for (let i = 0; i < 50; i++) {
-        fudgeParticles.push(createFudgeParticle());
-    }
-    animateFudgeParticles();
-
-    window.addEventListener('resize', resizeCanvas);
+    // Particles canvas removed - video background is now used instead
 
     // Product Data
     const products = [
@@ -148,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize menu
     function initMenu() {
+      console.log('initMenu called, products:', products.length);
       renderProducts(products, 'all');
       setupFilters();
       setupCart();
@@ -155,7 +80,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Render products
     function renderProducts(productList, filter) {
+      console.log('renderProducts called with', productList.length, 'products');
       const grid = document.getElementById('product-grid');
+      if (!grid) {
+        console.error('product-grid element not found!');
+        return;
+      }
       grid.innerHTML = productList.map(product => `
         <div class="product-card group bg-slate-900/50 backdrop-blur-xl rounded-3xl p-8 hover:bg-slate-900/80 border border-slate-800/50 hover:border-red-600/50 transition-all duration-500 hover:-translate-y-4 hover:scale-[1.02] shadow-2xl hover:shadow-red-500/20 overflow-hidden relative">
           <!-- Product Image -->
@@ -194,8 +124,15 @@ document.addEventListener('DOMContentLoaded', function() {
     function setupFilters() {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-red-600/40', 'border-red-600'));
-          btn.classList.add('bg-red-600/40', 'border-red-600');
+          // Remove active classes from all buttons
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-red-600/20', 'bg-red-600/40', 'border-red-600/30', 'border-red-600');
+            b.classList.add('bg-slate-700/50');
+          });
+          
+          // Add active classes to clicked button
+          btn.classList.remove('bg-slate-700/50');
+          btn.classList.add('bg-red-600/20', 'border-red-600/30');
           
           const filter = btn.dataset.filter;
           const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
@@ -215,7 +152,6 @@ document.addEventListener('DOMContentLoaded', function() {
     function attachProductListeners() {
       // Attach individual event listeners to each add-to-cart button
       const addToCartButtons = document.querySelectorAll('.add-to-cart');
-      console.log('Found', addToCartButtons.length, 'add-to-cart buttons');
       
       addToCartButtons.forEach(btn => {
         // Clone and replace to remove all existing listeners
@@ -226,19 +162,15 @@ document.addEventListener('DOMContentLoaded', function() {
           e.preventDefault();
           e.stopPropagation();
           const id = parseInt(this.dataset.id);
-          console.log('Add to cart clicked, product ID:', id);
           addToCart(id);
         });
       });
     }
 
     function addToCart(id) {
-      console.log('addToCart called with id:', id);
       const product = products.find(p => p.id === id);
-      console.log('Product found:', product);
       
       if (!product) {
-        console.error('Product not found with id:', id);
         return;
       }
       
@@ -250,7 +182,6 @@ document.addEventListener('DOMContentLoaded', function() {
         cart.push({ ...product, quantity: 1 });
       }
       
-      console.log('Cart after adding:', cart);
       updateCartUI();
       showNotification(`${product.name} added to order!`);
     }
@@ -348,6 +279,93 @@ document.addEventListener('DOMContentLoaded', function() {
       setTimeout(() => {
         toast.remove();
       }, 3000);
+    }
+
+    // Initialize Custom Order Form
+    function initCustomOrderForm() {
+      const formContainer = document.getElementById('checkout-form-container');
+      formContainer.innerHTML = `
+        <form id="custom-order-form" class="space-y-8">
+          <div>
+            <label class="block text-slate-300 font-medium mb-3 text-lg">What would you like to create?</label>
+            <textarea id="custom-order-desc" rows="4" placeholder="Describe your custom fudge order: flavors, shapes, messages, occasion, quantity..." class="w-full bg-slate-800/50 border border-slate-700/50 focus:border-red-600/50 text-slate-200 placeholder-slate-500 px-6 py-4 rounded-3xl backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-red-600/20 resize-vertical transition-all" required></textarea>
+          </div>
+          
+          <div>
+            <label class="block text-slate-300 font-medium mb-3 text-lg">Delivery Address</label>
+            <textarea id="custom-address" rows="4" placeholder="House No, Street, Area, Pune, Maharashtra (or nationwide)" class="w-full bg-slate-800/50 border border-slate-700/50 focus:border-red-600/50 text-slate-200 placeholder-slate-500 px-6 py-4 rounded-3xl backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-red-600/20 resize-vertical transition-all" required></textarea>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-slate-300 font-medium mb-3">Full Name</label>
+              <input type="text" id="custom-name" placeholder="Your name" class="w-full bg-slate-800/50 border border-slate-700/50 focus:border-red-600/50 text-slate-200 placeholder-slate-500 px-6 py-4 rounded-3xl backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-red-600/20" required>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-medium mb-3">Phone Number</label>
+              <input type="tel" id="custom-phone" placeholder="+91 98765 43210" class="w-full bg-slate-800/50 border border-slate-700/50 focus:border-red-600/50 text-slate-200 placeholder-slate-500 px-6 py-4 rounded-3xl backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-red-600/20" required>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-slate-300 font-medium mb-3">Email (for order confirmation)</label>
+            <input type="email" id="custom-email" placeholder="your@email.com" class="w-full bg-slate-800/50 border border-slate-700/50 focus:border-red-600/50 text-slate-200 placeholder-slate-500 px-6 py-4 rounded-3xl backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-red-600/20">
+          </div>
+          
+          <button type="submit" class="w-full bg-gradient-to-r from-red-600 via-red-500 to-red-400 hover:from-red-700 hover:via-red-600 hover:to-red-500 text-white py-6 px-8 rounded-3xl font-serif text-2xl font-semibold shadow-2xl hover:shadow-red-500/50 transform hover:-translate-y-2 active:translate-y-0 transition-all duration-500 uppercase tracking-wider flex items-center justify-center space-x-3 group">
+            <span>Submit Custom Order Request</span>
+            <svg class="w-7 h-7 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </button>
+          
+          <p class="text-slate-400 text-sm text-center">We'll contact you within 24 hours with a custom quote and delivery timeline 🌺</p>
+        </form>
+      `;
+      
+      document.getElementById('custom-order-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = {
+          description: document.getElementById('custom-order-desc').value,
+          address: document.getElementById('custom-address').value,
+          name: document.getElementById('custom-name').value,
+          phone: document.getElementById('custom-phone').value,
+          email: document.getElementById('custom-email').value
+        };
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span class="animate-spin">⚡</span> Sending...';
+        btn.disabled = true;
+        
+        try {
+          // Simulate API call (replace with your backend endpoint)
+          console.log('Custom order request:', formData);
+          
+          // Success animation
+          confetti({
+            particleCount: 150,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#DC2626', '#FCA5A5', '#EF4444', '#B91C1C']
+          });
+          
+          formContainer.innerHTML = `
+            <div class="text-center py-16">
+              <div class="w-32 h-32 bg-gradient-to-r from-red-600 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-2xl animate-bounce">
+                <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <h3 class="text-4xl font-serif text-slate-200 mb-6">Order Request Received!</h3>
+              <p class="text-xl text-slate-400 mb-8 max-w-2xl mx-auto">Thank you for your custom order! We'll review your request and contact you within 24 hours with pricing and delivery details. 🌺</p>
+              <button onclick="location.reload()" class="bg-red-600 hover:bg-red-700 text-white py-4 px-12 rounded-3xl font-semibold text-lg transition-all duration-300">Create Another Order</button>
+            </div>
+          `;
+        } catch (error) {
+          console.error('Custom order error:', error);
+          alert('Oops! Something went wrong. Please try again or contact us directly.');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      });
     }
 
     // Newsletter functionality
@@ -517,13 +535,35 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Initialize menu
+    console.log('Starting initialization...');
     initMenu();
+    
+    // Initialize custom order form
+    initCustomOrderForm();
     
     // Initialize newsletter
     initNewsletter();
     
     // Initialize checkout
     initCheckout();
+    
+    console.log('All initializations complete!');
+    
+    // Scroll to top button
+    const scrollBtn = document.getElementById('scroll-to-top');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollBtn.classList.remove('opacity-0', 'translate-y-16');
+            scrollBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+            scrollBtn.classList.remove('opacity-100', 'translate-y-0');
+            scrollBtn.classList.add('opacity-0', 'translate-y-16');
+        }
+    });
+    
+    scrollBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 });
 
 // Service Worker registration for PWA
